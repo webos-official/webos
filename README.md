@@ -1,2 +1,2 @@
-# Webos
-This is the new WebOS Official Website after Decen=mber 31, 2026.
+# WebOS
+This is the new WebOS Official Website after December 31, 2026.
