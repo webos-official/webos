@@ -822,6 +822,23 @@ button.user-pill{appearance:none;border:0;background:transparent;color:inherit;f
   .reinstall-card button:active,.welcome-actions button:active{transform:translateY(1px);box-shadow:inset 0 2px 4px rgba(12,18,40,.25)}
 </style>
 <style id="webosUnifiedFields">
+  .taskmanager-app{background:transparent}
+  .taskmanager-head>strong{
+    padding:7px 10px;border:1px solid rgba(164,199,232,.30);border-radius:8px;
+    background:linear-gradient(145deg,rgba(170,210,245,.10),transparent 45%),rgba(28,43,64,.72);
+    box-shadow:inset 0 1px 0 rgba(226,244,255,.16),0 2px 5px rgba(5,13,30,.22);
+  }
+  .taskmanager-columns{color:rgba(225,239,255,.66);border-bottom-color:rgba(172,211,241,.24)}
+  .taskmanager-row{
+    border-color:var(--app-window-border);border-radius:11px;
+    background:linear-gradient(145deg,rgba(170,210,245,.10),transparent 42%),linear-gradient(180deg,rgba(43,62,88,.68),rgba(23,37,58,.72));
+    box-shadow:inset 0 1px 0 rgba(226,244,255,.19),inset 0 -1px 0 rgba(109,159,211,.12),0 3px 8px rgba(5,13,30,.18);
+  }
+  .taskmanager-row:hover{border-color:rgba(192,222,249,.48);background:linear-gradient(145deg,rgba(170,210,245,.16),transparent 45%),linear-gradient(180deg,rgba(48,69,97,.75),rgba(25,41,64,.78))}
+  .taskmanager-app-name .app-glyph{box-shadow:inset 0 1px 2px rgba(226,244,255,.25),0 2px 5px rgba(5,13,30,.28)}
+  .taskmanager-close{border-color:rgba(172,211,241,.28);border-radius:8px;background:linear-gradient(180deg,rgba(230,244,255,.14),rgba(9,26,52,.13));box-shadow:inset 0 1px 0 rgba(234,247,255,.20),0 2px 4px rgba(5,16,34,.18)}
+  .taskmanager-close:hover{background:linear-gradient(180deg,rgba(240,248,255,.22),rgba(12,32,57,.16))}
+  .taskmanager-foot{color:rgba(225,239,255,.55)}
   .media-player .music-disc{
     position:relative;isolation:isolate;display:grid;place-items:center;aspect-ratio:1;
     min-width:0;max-width:100%;height:auto;color:#e1ebfa;border:1px solid #465367;
@@ -915,6 +932,10 @@ button.user-pill{appearance:none;border:0;background:transparent;color:inherit;f
   body .start-search input,body .searchbox input{height:100%!important;min-height:0!important;padding-block:1px 0!important}
   body .searchbox{width:min(480px,90%)}
   body .browser-bar .address,body .browser .searchbox{box-shadow:var(--browser-input-shadow)!important}
+  body .maps-toolbar .maps-search{
+    background:#fff!important;border-color:#fafcff!important;
+    box-shadow:inset 0 1px 4px rgba(32,51,80,.12),0 1px 0 rgba(255,255,255,.9)!important;
+  }
   body .file-search{width:185px;max-width:100%}
   body .store-search{min-width:min(220px,100%)}
   body .mail-address-form input{min-width:min(150px,100%)}
