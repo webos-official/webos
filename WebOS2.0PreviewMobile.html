@@ -128,7 +128,7 @@ button.user-pill{appearance:none;border:0;background:transparent;color:inherit;f
   .webos-mobile .taskbar .mobile-nav-button{border:0;box-shadow:none;background-image:none}
   .mobile-nav-button svg{width:19px;height:19px}.mobile-nav-button:active{background:#ffffff20}
   .start-menu.show{position:fixed;inset:var(--mobile-top) 0 var(--mobile-bottom);width:auto;transform:none;border-radius:0;padding:12px 12px 0;overflow:hidden;z-index:2100;display:flex;flex-direction:column}
-  .start-search{height:44px}.start-search input{font-size:16px}
+  .start-search{height:44px}
   .start-menu .start-search,.start-menu .menu-section-head,.start-menu .menu-footer{flex:none}
   .start-menu .menu-content{flex:1;min-height:0;max-height:none;overflow-y:auto}
   .start-menu .menu-footer{position:relative;bottom:auto;margin:0 -12px;padding:12px;background:#20243a;border-top:1px solid #ffffff25;box-shadow:0 -7px 16px #10142655;color:#fff}
@@ -160,7 +160,6 @@ button.user-pill{appearance:none;border:0;background:transparent;color:inherit;f
   .mail-layout{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(90px,35%) minmax(0,1fr)}
   .mines-app{padding:8px;gap:7px}.mines-config{gap:5px}.mines-config input{width:57px}
   .mail-app,.media-page{padding:10px}.media-nav{padding:7px;gap:4px}
-  input:not([type=range]):not([type=checkbox]),textarea,select{font-size:16px!important}
   .setup-card,.reinstall-card,.welcome-card,.login-card{max-height:calc(100dvh - 24px);overflow:auto}
   .mobile-recents{position:fixed;inset:var(--mobile-top) 0 var(--mobile-bottom);z-index:2100;background:#191e34f5;padding:16px;overflow:auto}
   .mobile-recents[hidden]{display:none!important}
@@ -480,9 +479,9 @@ button.user-pill{appearance:none;border:0;background:transparent;color:inherit;f
     background:linear-gradient(180deg,rgba(233,247,255,.19),rgba(141,193,255,.08));
   }
   .start-search,.store-search,.file-search,.address,.maps-search,.task-input,.calendar-event-row input{
-    border-color:rgba(185,221,255,.26);
-    background:linear-gradient(180deg,rgba(8,21,43,.32),rgba(52,83,119,.16));
-    box-shadow:inset 0 1px 3px rgba(5,13,30,.22),0 1px 0 rgba(215,239,255,.12);
+    border-color:var(--browser-input-border);
+    background:var(--browser-input-surface);
+    box-shadow:var(--browser-input-shadow);
   }
   .store-page{background:linear-gradient(160deg,rgba(91,137,192,.10),transparent 55%,rgba(102,176,203,.06))}
   .settings{background:rgba(21,39,62,.14)}
@@ -566,9 +565,9 @@ button.user-pill{appearance:none;border:0;background:transparent;color:inherit;f
     --app-window-surface:linear-gradient(145deg,rgba(170,210,245,.10),transparent 32%),
       linear-gradient(180deg,rgba(42,61,89,.74),rgba(22,36,58,.76));
     --app-window-border:rgba(172,211,241,.34);
-    --address-field-surface:linear-gradient(180deg,#e2e9f2,#f9fbff);
-    --address-field-border:#a7b6c9;
-    --address-field-shadow:inset 0 1px 3px rgba(32,51,80,.22),0 1px 0 rgba(255,255,255,.7);
+    --browser-input-surface:linear-gradient(180deg,#e2e9f2,#f9fbff);
+    --browser-input-border:#a7b6c9;
+    --browser-input-shadow:inset 0 3px 12px 2px rgba(32,51,80,.52),inset 0 1px 5px 1px rgba(32,51,80,.30),0 1px 0 rgba(255,255,255,.7);
   }
   #windows .window{
     background:var(--app-window-surface);
@@ -603,9 +602,9 @@ button.user-pill{appearance:none;border:0;background:transparent;color:inherit;f
   }
   .start-search,.store-search,.file-search,.address,.maps-search,.task-input,.calendar-event-row input,
   .mail-address-form input,.mines-config input{
-    background:linear-gradient(180deg,rgba(8,21,40,.36),rgba(44,68,96,.22));
-    border-color:rgba(137,177,213,.29);
-    box-shadow:inset 0 2px 4px rgba(4,14,31,.25),0 1px 0 rgba(216,239,255,.12);
+    background:var(--browser-input-surface);
+    border-color:var(--browser-input-border);
+    box-shadow:var(--browser-input-shadow);
   }
   .toggle{
     background:linear-gradient(180deg,rgba(8,21,40,.38),rgba(110,146,181,.16));
@@ -627,8 +626,8 @@ button.user-pill{appearance:none;border:0;background:transparent;color:inherit;f
     border-bottom:1px solid #98a9be;box-shadow:inset 0 1px 0 #f4f8ff;
   }
   .browser-bar .address,.maps-toolbar .maps-search,.mail-address-form input{
-    background:var(--address-field-surface);color:#263750;border-color:var(--address-field-border);
-    box-shadow:var(--address-field-shadow);
+    background:var(--browser-input-surface);color:#263750;border-color:var(--browser-input-border);
+    box-shadow:var(--browser-input-shadow);
   }
   .mail-address-form input::placeholder{color:#56657a;opacity:1}
   input[type=range]{
@@ -695,7 +694,7 @@ button.user-pill{appearance:none;border:0;background:transparent;color:inherit;f
   }
   .win-controls .win-control.close:hover{background:#d55369}
   .win-controls .win-control.fullscreen[hidden]{display:none}
-  .browser-bar .address{box-shadow:inset 0 1px 3px rgba(32,51,80,.22),0 1px 0 rgba(255,255,255,.7)}
+  .browser-bar .address{box-shadow:var(--browser-input-shadow)}
 </style>
 <style id="webosSettingsLayout">
   #windows .window[data-id="settings"] .window-content{container-type:inline-size}
@@ -741,7 +740,7 @@ button.user-pill{appearance:none;border:0;background:transparent;color:inherit;f
   .explorer-main{min-width:0;min-height:0;overflow:auto}
   .maps-toolbar .maps-search{
     height:29px;min-width:0;flex:1;padding:0 11px;font-size:11px;border-radius:8px;
-    border:1px solid var(--address-field-border)
+    border:1px solid var(--browser-input-border)
   }
   .maps-toolbar .maps-search::placeholder{color:#56657a;opacity:1}
   #windows .window[data-id="files"] .window-content{container-type:inline-size}
@@ -821,17 +820,102 @@ button.user-pill{appearance:none;border:0;background:transparent;color:inherit;f
   .reinstall-card button:active,.welcome-actions button:active{transform:translateY(1px);box-shadow:inset 0 2px 4px rgba(12,18,40,.25)}
 </style>
 <style id="webosUnifiedFields">
+  .media-player .music-disc{
+    position:relative;isolation:isolate;display:grid;place-items:center;aspect-ratio:1;
+    min-width:0;max-width:100%;height:auto;color:#e1ebfa;border:1px solid #465367;
+    background:#141c28;overflow:hidden;
+    box-shadow:inset 0 0 0 2px #101824,inset 0 0 0 3px #536174,
+      0 2px 0 #0c1320,0 9px 18px rgba(3,10,22,.48);
+  }
+  .media-player .music-disc::before{
+    content:"";position:absolute;inset:4px;border-radius:50%;z-index:0;
+    background:
+      conic-gradient(from 25deg,transparent 0deg,rgba(197,219,246,.32) 23deg,rgba(116,150,185,.08) 49deg,transparent 75deg,transparent 160deg,rgba(171,200,231,.26) 194deg,transparent 235deg,transparent 360deg),
+      repeating-radial-gradient(circle at center,#151e2a 0px,#344153 1px,#1b2533 2px,#1c2634 3px);
+    box-shadow:inset 0 0 0 1px #566375,inset 0 0 0 3px #1a2431,
+      inset 0 0 10px rgba(2,8,18,.48);
+  }
+  .media-player .music-disc-label{
+    position:relative;z-index:1;display:grid;place-items:center;width:34%;height:34%;border-radius:50%;font-size:clamp(12px,2vw,21px);
+    background:radial-gradient(circle at 35% 25%,#a9c0e6,#718dc0 55%,#526c9c);
+    border:1px solid #a8bde0;box-shadow:inset 0 1px 2px rgba(232,245,255,.4),0 1px 3px #101827;
+    text-shadow:0 1px 2px #344b76;
+  }
+  .media-player .music-disc-label span{transform:translateY(-55%);font-size:.7em;line-height:1}
+  .media-player .music-disc::after{
+    content:"";position:absolute;z-index:2;left:50%;top:50%;width:6px;height:6px;border-radius:50%;
+    transform:translate(-50%,-50%);background:#192333;border:1px solid #a8b7ca;box-shadow:inset 0 1px 2px #080f1b;
+  }
+  .media-player .music-disc.playing{animation:none}
+  .media-player .music-disc.playing::before{animation:spin 8s linear infinite}
+  .media-player .music-disc.playing .music-disc-label{animation:spin 8s linear infinite}
+  @media(prefers-reduced-motion:reduce){.media-player .music-disc.playing::before,.media-player .music-disc.playing .music-disc-label{animation:none}}
   body :is(input,textarea,select):where(:not([type="range"],[type="checkbox"],[type="radio"],[type="color"],[type="file"],[type="hidden"],[type="button"],[type="submit"],[type="reset"],[type="image"])){
-    background:var(--address-field-surface)!important;color:#263750!important;
-    border:1px solid var(--address-field-border)!important;border-radius:8px!important;
-    box-shadow:var(--address-field-shadow)!important;color-scheme:light;
+    background:var(--browser-input-surface)!important;color:#263750!important;
+    border:1px solid var(--browser-input-border)!important;border-radius:8px!important;
+    box-shadow:var(--browser-input-shadow)!important;color-scheme:light;box-sizing:border-box;
+    font-family:"Segoe UI","Microsoft YaHei",sans-serif!important;
+  }
+  body :is(input,select):where(:not([type="range"],[type="checkbox"],[type="radio"],[type="color"],[type="file"],[type="hidden"],[type="button"],[type="submit"],[type="reset"],[type="image"])){
+    min-height:29px!important;padding-inline:11px!important;
+  }
+  body input[type="number"]{appearance:textfield;-moz-appearance:textfield}
+  body input[type="number"]::-webkit-inner-spin-button,body input[type="number"]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+  body textarea{
+    padding:9px 12px!important;line-height:1.6;font-size:14px!important;
+  }
+  body input:where(:not([type="range"],[type="checkbox"],[type="radio"],[type="color"],[type="file"],[type="hidden"],[type="button"],[type="submit"],[type="reset"],[type="image"],[type="number"],[type="date"],[type="time"],[type="datetime-local"],[type="month"],[type="week"])){
+    -webkit-appearance:none;appearance:none;caret-color:#263750;
+  }
+  body .start-search,body .searchbox{
+    background:var(--browser-input-surface)!important;border:1px solid var(--browser-input-border)!important;
+    border-radius:8px!important;box-shadow:var(--browser-input-shadow)!important;
+    height:29px!important;min-height:29px!important;padding:0 11px!important;
+  }
+  body .start-search input,body .searchbox input{
+    background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+    padding:0!important;min-width:0;height:100%!important;min-height:0!important;outline:none!important;
+  }
+  body .start-search svg,body .searchbox svg{color:#56657a!important}
+  body .start-search:focus-within,body .searchbox:focus-within{
+    outline:2px solid var(--accent);outline-offset:2px;border-color:#667e9f!important;
+  }
+  body #termInput{caret-color:#263750}
+  body :is(input,textarea):-webkit-autofill{
+    -webkit-text-fill-color:#263750!important;box-shadow:var(--browser-input-shadow),inset 0 0 0 1000px #e5edf6!important;
   }
   body :is(input,textarea):where(:not([type="range"],[type="checkbox"],[type="radio"],[type="color"],[type="file"],[type="hidden"],[type="button"],[type="submit"],[type="reset"],[type="image"]))::placeholder{
     color:#56657a!important;opacity:1;
   }
   body :is(input,textarea,select):where(:not([type="range"],[type="checkbox"],[type="radio"],[type="color"],[type="file"],[type="hidden"],[type="button"],[type="submit"],[type="reset"],[type="image"])):focus-visible{
     outline:2px solid var(--accent)!important;outline-offset:2px;
+    border-color:#667e9f!important;
   }
+  body .start-search input:focus-visible,body .searchbox input:focus-visible{outline:none!important}
+  .power-options .power-option,.reality-power button{
+    border:0!important;box-shadow:none!important;background:transparent!important;
+  }
+  .power-options .power-option:hover,.reality-power button:hover{
+    background:rgba(190,215,245,.14)!important;
+  }
+  .power-options .power-option:focus-visible,.reality-power button:focus-visible{
+    outline:2px solid var(--accent);outline-offset:-2px;
+  }
+  :root{--text-field-height:29px;--text-field-font-size:11px;--field-edge-shadow:inset 0 3px 12px 2px rgba(32,51,80,.68),inset 0 0 9px 2px rgba(32,51,80,.33),inset 0 1px 5px 1px rgba(32,51,80,.30),0 1px 0 rgba(255,255,255,.7)}
+  body :is(input:not([type]),input[type="text"],input[type="search"],input[type="email"],input[type="password"],input[type="url"],input[type="tel"]){
+    height:var(--text-field-height)!important;min-height:var(--text-field-height)!important;
+    font-size:var(--text-field-font-size)!important;font-weight:550!important;line-height:normal!important;
+    padding-block:1px 0!important;
+    box-shadow:var(--field-edge-shadow)!important;
+  }
+  body textarea{font-weight:550!important;box-shadow:var(--field-edge-shadow)!important}
+  body .start-search{box-shadow:var(--field-edge-shadow)!important}
+  body .start-search input,body .searchbox input{height:100%!important;min-height:0!important;padding-block:1px 0!important}
+  body .searchbox{width:min(480px,90%)}
+  body .browser-bar .address,body .browser .searchbox{box-shadow:var(--browser-input-shadow)!important}
+  body .file-search{width:185px;max-width:100%}
+  body .store-search{min-width:min(220px,100%)}
+  body .mail-address-form input{min-width:min(150px,100%)}
   .context-menu{position:fixed}
 </style>
 <script>
@@ -1052,7 +1136,7 @@ button.user-pill{appearance:none;border:0;background:transparent;color:inherit;f
         <div class="media-layout">
           <aside class="media-history"><h3>播放记录</h3><div data-media-history></div></aside>
           <div class="media-player">
-            <div class="music-disc">♫</div><h2 data-media-title>播放音乐</h2>
+            <div class="music-disc" aria-hidden="true"><span class="music-disc-label"><span>♫</span></span></div><h2 data-media-title>播放音乐</h2>
             <button class="media-action primary" data-media-pick="music">选择音频文件</button>
             <input type="file" data-media-input="music" accept="audio/*" multiple>
             <audio controls preload="metadata"></audio>
